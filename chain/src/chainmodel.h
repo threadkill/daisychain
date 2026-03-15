@@ -22,6 +22,7 @@ using QtNodes::NodeData;
 using QtNodes::NodeDelegateModel;
 using QtNodes::PortIndex;
 using QtNodes::PortType;
+using QtNodes::ConnectionPolicy;
 
 
 class ChainModel : public NodeDelegateModel
@@ -56,6 +57,8 @@ public:
     unsigned int nPorts (PortType portType) const override;
 
     NodeDataType dataType (PortType portType, PortIndex portIndex) const override;
+
+    ConnectionPolicy portConnectionPolicy (PortType portType, PortIndex portIndex) const override;
 
     std::shared_ptr<NodeData> outData (PortIndex port) override;
 

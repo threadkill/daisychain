@@ -271,19 +271,7 @@ GraphModel::loadGraphJSON (const json& json_graph)
     disconnect (this, &DataFlowGraphModel::connectionCreated, this, &GraphModel::connectDaisyNode);
 
     for (const auto& edge : graph_->edges()) {
-        auto node = graph_->nodes().at (edge.second);
-        auto connection_str = edge.first + "." + edge.second;
-        auto indices_map = node->input_indices();
-        auto indices = indices_map[connection_str];
-
         QtNodes::ConnectionId connection_id = {uuid2nodeid_[edge.first], 0, uuid2nodeid_[edge.second], 0};
-
-        for (auto index : indices) {
-            connection_id = {uuid2nodeid_[edge.first], 0, uuid2nodeid_[edge.second], index};
-            if (!connectionExists (connection_id)) {
-                break;
-            }
-        }
 
         if (connectionPossible (connection_id)) {
             addConnection (connection_id);
@@ -345,19 +333,7 @@ GraphModel::loadGraph (const QString& filename, bool import)
     disconnect (this, &DataFlowGraphModel::connectionCreated, this, &GraphModel::connectDaisyNode);
 
     for (const auto& edge : graph_->edges()) {
-        auto node = graph_->nodes().at (edge.second);
-        auto connection_str = edge.first + "." + edge.second;
-        auto indices_map = node->input_indices();
-        auto indices = indices_map[connection_str];
-
         QtNodes::ConnectionId connection_id = {uuid2nodeid_[edge.first], 0, uuid2nodeid_[edge.second], 0};
-
-        for (auto index : indices) {
-            connection_id = {uuid2nodeid_[edge.first], 0, uuid2nodeid_[edge.second], index};
-            if (!connectionExists (connection_id)) {
-                break;
-            }
-        }
 
         if (connectionPossible (connection_id)) {
             addConnection (connection_id);

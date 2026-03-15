@@ -148,6 +148,24 @@ ChainModel::dataType (PortType portType, PortIndex) const
 } // ChainModel::dataType
 
 
+ConnectionPolicy
+ChainModel::portConnectionPolicy (PortType portType, PortIndex) const
+{
+    switch (portType) {
+    case PortType::In:
+        return ConnectionPolicy::Many;
+
+    case PortType::Out:
+        return ConnectionPolicy::Many;
+
+    case PortType::None:
+        break;
+    }
+
+    return ConnectionPolicy::One;
+} // ChainModel::portConnectionPolicy
+
+
 std::shared_ptr<NodeData>
 ChainModel::outData (PortIndex)
 {
